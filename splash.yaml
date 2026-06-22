@@ -1,0 +1,20 @@
+flutter_native_splash:
+  # Pave is dark-only (ClickHouse). Pure black for both to avoid a white flash.
+  color: "#000000"
+  color_dark: "#000000"
+
+  # Splash logo (replace with your asset).
+  # image: assets/icons/splash/splash_logo.png
+  # image_dark: assets/icons/splash/splash_logo_dark.png
+
+  android_12:
+    # Android 12+ uses an icon-on-color splash.
+    # icon_background_color: "#FFFFFF"
+    # icon_background_color_dark: "#080A12"
+    # image: assets/icons/splash/splash_logo.png
+    # image_dark: assets/icons/splash/splash_logo_dark.png
+
+  ios_content_mode: center
+
+  # Run after editing this file:
+  #   dart run flutter_native_splash:create --path=splash.yaml

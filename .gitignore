@@ -1,0 +1,53 @@
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Pods/
+ios/.symlinks/
+ios/Podfile.lock
+android/.gradle/
+android/captures/
+android/local.properties
+android/key.properties
+android/app/google-services.json
+android/.idea/
+**/.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.metadata
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Codegen
+**/*.g.dart
+**/*.freezed.dart
+
+# Environment files (templates committed; real values not)
+.env.staging
+.env.production
+.env.local
+
+# Sentry release artefacts
+build/symbols/
+
+# Firebase config (run flutterfire configure to generate)
+# lib/firebase_options.dart        # uncomment if you don't want to commit this
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/

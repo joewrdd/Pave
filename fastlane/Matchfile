@@ -1,0 +1,24 @@
+# Match — secure storage of certs/profiles in a private git repo.
+#
+# Setup once per organization (NOT per project):
+#   1. Create an empty private GitHub repo (e.g., your-org/ios-certs).
+#   2. Set the URL below.
+#   3. Run: fastlane match init
+#   4. Run: fastlane match appstore  (creates and stores the cert)
+#
+# Per-developer setup:
+#   1. Clone is automatic on first `fastlane match` run.
+#   2. The MATCH_PASSWORD env var (a passphrase the team shares securely)
+#      decrypts the certs.
+
+git_url("git@github.com:com.pave/ios-certs.git")
+storage_mode("git")
+
+type("development")
+
+# Update with your real values:
+app_identifier(["com.pave.pave"])
+team_id("YOUR_APPLE_TEAM_ID")          # 10-char team ID from developer.apple.com
+# username("apple-id@example.com")     # Optional; uses APPLE_ID env var by default
+
+# See SETUP_CODESIGNING.md for the full walkthrough.

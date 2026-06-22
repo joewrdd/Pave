@@ -1,0 +1,81 @@
+# Fastlane configuration for Pave.
+#
+# Each lane wraps a single deployment workflow. See SETUP_CODESIGNING.md
+# for the one-time credential setup (Match for iOS, keystore for Android).
+
+default_platform(:ios)
+
+# === iOS ===
+platform :ios do
+  before_all do
+    setup_ci if ENV['CI']
+  end
+
+  desc "Sync code-signing assets via Match (read-only)."
+  lane :certificates do
+    match(type: "appstore", readonly: true)
+    match(type: "development", readonly: true)
+  end
+
+  desc "Build & upload a TestFlight build."
+  lane :beta do
+    match(type: "appstore", readonly: true)
+    build_app(
+      workspace: "ios/Runner.xcworkspace",
+      scheme: "Runner",
+      export_method: "app-store",
+      output_directory: "build/ios",
+    )
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true,
+    )
+  end
+
+  desc "Build & ship to App Store."
+  lane :deploy do
+    match(type: "appstore", readonly: true)
+    build_app(
+      workspace: "ios/Runner.xcworkspace",
+      scheme: "Runner",
+      export_method: "app-store",
+      output_directory: "build/ios",
+    )
+    upload_to_app_store(
+      submit_for_review: false,
+      automatic_release: false,
+    )
+  end
+end
+
+# === Android ===
+platform :android do
+  desc "Build & upload an internal-test build to Play Store."
+  lane :beta do
+    gradle(task: "bundle", build_type: "Release",
+           project_dir: "android",
+           properties: { "android.injected.signing.store.file" => ENV["KEYSTORE_PATH"],
+                         "android.injected.signing.store.password" => ENV["KEYSTORE_PASSWORD"],
+                         "android.injected.signing.key.alias" => ENV["KEY_ALIAS"],
+                         "android.injected.signing.key.password" => ENV["KEY_PASSWORD"] })
+    upload_to_play_store(
+      track: "internal",
+      release_status: "draft",
+      aab: "build/app/outputs/bundle/release/app-release.aab",
+    )
+  end
+
+  desc "Build & ship to Play Store production."
+  lane :deploy do
+    gradle(task: "bundle", build_type: "Release",
+           project_dir: "android",
+           properties: { "android.injected.signing.store.file" => ENV["KEYSTORE_PATH"],
+                         "android.injected.signing.store.password" => ENV["KEYSTORE_PASSWORD"],
+                         "android.injected.signing.key.alias" => ENV["KEY_ALIAS"],
+                         "android.injected.signing.key.password" => ENV["KEY_PASSWORD"] })
+    upload_to_play_store(
+      track: "production",
+      release_status: "draft",
+      aab: "build/app/outputs/bundle/release/app-release.aab",
+    )
+  end
+end

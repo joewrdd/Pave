@@ -1,0 +1,53 @@
+<svg width="1100" height="172" viewBox="0 0 1100 172" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pave design palette">
+  <rect width="1100" height="172" rx="16" fill="#000000"/>
+  <g font-family="'Helvetica Neue', Arial, sans-serif">
+    <g transform="translate(28 28)">
+      <rect width="86" height="86" rx="14" fill="#FAFF69"/>
+      <text x="0" y="108" font-size="13" font-weight="700" fill="#ffffff">Neon Volt</text>
+      <text x="0" y="126" font-size="12" fill="#8a8f94">#FAFF69</text>
+    </g>
+    <g transform="translate(150 28)">
+      <rect width="86" height="86" rx="14" fill="#166534"/>
+      <text x="0" y="108" font-size="13" font-weight="700" fill="#ffffff">Forest</text>
+      <text x="0" y="126" font-size="12" fill="#8a8f94">#166534</text>
+    </g>
+    <g transform="translate(272 28)">
+      <rect width="86" height="86" rx="14" fill="#000000" stroke="#2a2a2a"/>
+      <text x="0" y="108" font-size="13" font-weight="700" fill="#ffffff">Canvas</text>
+      <text x="0" y="126" font-size="12" fill="#8a8f94">#000000</text>
+    </g>
+    <g transform="translate(394 28)">
+      <rect width="86" height="86" rx="14" fill="#141414" stroke="#414141"/>
+      <text x="0" y="108" font-size="13" font-weight="700" fill="#ffffff">Charcoal</text>
+      <text x="0" y="126" font-size="12" fill="#8a8f94">#414141</text>
+    </g>
+
+    <line x1="506" y1="20" x2="506" y2="102" stroke="#2a2a2a"/>
+    <text x="530" y="26" font-size="12" font-weight="700" fill="#8a8f94" letter-spacing="2">BLOOM</text>
+
+    <g transform="translate(530 40)">
+      <rect width="62" height="62" rx="12" fill="#B6FF3C"/>
+      <text x="0" y="82" font-size="11" fill="#8a8f94">Lime</text>
+    </g>
+    <g transform="translate(620 40)">
+      <rect width="62" height="62" rx="12" fill="#19E3B1"/>
+      <text x="0" y="82" font-size="11" fill="#8a8f94">Teal</text>
+    </g>
+    <g transform="translate(710 40)">
+      <rect width="62" height="62" rx="12" fill="#38E1FF"/>
+      <text x="0" y="82" font-size="11" fill="#8a8f94">Cyan</text>
+    </g>
+    <g transform="translate(800 40)">
+      <rect width="62" height="62" rx="12" fill="#8B5CF6"/>
+      <text x="0" y="82" font-size="11" fill="#8a8f94">Violet</text>
+    </g>
+    <g transform="translate(890 40)">
+      <rect width="62" height="62" rx="12" fill="#E879F9"/>
+      <text x="0" y="82" font-size="11" fill="#8a8f94">Magenta</text>
+    </g>
+    <g transform="translate(980 40)">
+      <rect width="62" height="62" rx="12" fill="#FFB347"/>
+      <text x="0" y="82" font-size="11" fill="#8a8f94">Amber</text>
+    </g>
+  </g>
+</svg>

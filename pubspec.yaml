@@ -1,0 +1,127 @@
+name: pave
+description: "Pave"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management + DI + Routing
+  get: ^4.7.2
+  get_storage: ^2.1.1
+
+  # Networking (full interceptor chain: dedup → auth → cache → refresh → retry)
+  dio: ^5.8.0+1
+  connectivity_plus: ^6.1.4
+  retry: ^3.1.2
+  dio_cache_interceptor: ^4.0.6
+  http_cache_hive_store: ^5.1.0
+
+  # Security + Auth (core: Google, Apple, Email OTP, Phone OTP)
+  flutter_secure_storage: ^9.2.4
+  google_sign_in: ^7.2.0
+  sign_in_with_apple: ^6.1.4
+  crypto: ^3.0.6
+
+  # Firebase Core + Sentry
+  firebase_core: ^4.7.0
+  sentry_flutter: ^9.17.0
+
+  # UI primitives
+  flutter_svg: ^2.2.1
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  lucide_icons_flutter: ^3.1.9
+  auto_size_text: ^3.0.0
+
+  # Animation
+  lottie: ^3.3.1
+  progressive_blur: ^0.0.2
+
+  # Caching (object cache via Hive)
+  hive_ce: ^2.19.3
+  hive_ce_flutter: ^2.3.4
+
+  # Storage helpers
+  path_provider: ^2.1.5
+
+  # Forms (core auth — phone OTP)
+  phonecodes: ^0.0.4
+  flag: ^7.0.1
+
+  # Utilities
+  uuid: ^4.5.1
+  intl: ^0.20.2
+  url_launcher: ^6.3.1
+  oktoast: ^3.4.0
+  logger: ^2.5.0
+  flutter_dotenv: ^5.2.1
+
+  # Native splash
+  flutter_native_splash: ^2.4.6
+  app_links: ^6.3.0
+  flutter_animate: ^4.5.2
+  smooth_page_indicator: ^2.0.1
+  animations: ^2.2.0
+  flutter_staggered_grid_view: ^0.7.0
+  confetti: ^0.8.0
+  palette_generator: ^0.3.3+7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.13.1
+  flutter_gen: ^5.3.0
+
+  # Codegen for models (ARCHITECTURE_MAP §5 fix — no more hand-written fromJson/toJson)
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+
+# Launcher icon — the Pave companion avatar on black. Regenerate with:
+#   flutter test test/dev/app_icon_capture_test.dart   # rebuild the source PNGs
+#   dart run flutter_launcher_icons                     # write iOS + Android icons
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#000000"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 24
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # Pave product assets (CustomPainter/SVG fallbacks ship first; .riv/.lottie
+    # drop-in here when provided).
+    - assets/animations/rive/
+    - assets/animations/lottie/
+    - assets/svg/assistant/
+    - assets/svg/scenes/
+    - assets/svg/icons/
+    - assets/svg/books/
+    - assets/images/book_placeholders/
+
+    # Environment configuration (loaded via flutter_dotenv).
+    - .env.example
+    - .env.development
+    # - .env.staging       # Uncomment when needed
+    # - .env.production    # Uncomment when needed
+
+  # ClickHouse typography: Inter (variable opsz,wght — carries 400→900) for all
+  # text; Inconsolata (variable) for AI/terminal-flavored mono accents.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+    - family: Inconsolata
+      fonts:
+        - asset: assets/fonts/Inconsolata.ttf
